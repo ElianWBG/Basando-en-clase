@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django crud application</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        /* Los formularios de Django no traen clases de Bootstrap en sus widgets,
+           así que se estilizan aquí por selector para no tocar forms.py */
+        form p { margin-bottom: 1rem; }
+        form input[type="text"],
+        form input[type="password"],
+        form input[type="email"],
+        form input[type="number"],
+        form input[type="date"],
+        form input[type="datetime-local"],
+        form select,
+        form textarea {
+            display: block;
+            width: 100%;
+            padding: 0.375rem 0.75rem;
+            font-size: 1rem;
+            border: 1px solid #ced4da;
+            border-radius: 0.375rem;
+            box-sizing: border-box;
+        }
+        form input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        form label {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            display: inline-block;
+        }
+        .list-group-item-action:hover {
+            background-color: #f1f3ff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="/"><i class="bi bi-check2-square me-1"></i>Django CRUD (CBV)</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="bi bi-house-door me-1"></i>home</a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tasks/"><i class="bi bi-list-task me-1"></i>tasks pending</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tasks_complete/"><i class="bi bi-check2-circle me-1"></i>tasks completed</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tasks/create"><i class="bi bi-plus-circle me-1"></i>Created_Tasks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout"><i class="bi bi-box-arrow-right me-1"></i>logout</a>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup"><i class="bi bi-person-plus me-1"></i>signup</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signin"><i class="bi bi-box-arrow-in-right me-1"></i>signin</a>
+                    </li>
+                    {% endif%}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

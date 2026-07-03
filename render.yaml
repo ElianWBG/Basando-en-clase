@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: djangocrud-cbv
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn djangocrud.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.14.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: djangocrud-cbv-db
+          property: connectionString
+
+databases:
+  - name: djangocrud-cbv-db
+    plan: free

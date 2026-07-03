@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+    <h1 class="display-5 fw-bold"><i class="bi bi-kanban text-primary me-2"></i>Home</h1>
+    <p class="text-muted mb-3">Versión Class-Based Views (CBV) del proyecto.</p>
+    <p class="lead">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint numquam nemo harum quidem neque itaque. Quaerat libero
+        aspernatur, et consequatur aperiam enim nulla unde. Ut aperiam eum vitae dicta inventore reiciendis corrupti tenetur
+        distinctio. Quidem, eos cumque consectetur debitis modi sapiente minima non fugit labore repellat voluptatum
+        mollitia explicabo velit voluptates voluptatibus placeat sed quisquam? Ipsam illo ut modi est unde sunt. Perferendis
+        neque natus porro inventore officia beatae exercitationem provident nam numquam esse! Saepe reprehenderit tempore
+        mollitia qui eaque dignissimos incidunt quasi facilis suscipit? Doloribus ut, ullam accusantium enim suscipit
+        tempore atque quod tenetur deleniti pariatur magni quos alias.</p>
+    {% if not user.is_authenticated %}
+    <a href="/signup" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Crear cuenta</a>
+    <a href="/signin" class="btn btn-outline-secondary"><i class="bi bi-box-arrow-in-right me-1"></i>Iniciar sesión</a>
+    {% endif %}
+</div>
+{% endblock %}
